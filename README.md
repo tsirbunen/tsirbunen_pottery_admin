@@ -54,3 +54,19 @@ To enforce style in all files:
 **`biome format --write`**
 
 
+### Type generation from GraphQL schema
+
+**[Codegen code generation](https://the-guild.dev/graphql/codegen/docs/getting-started)** is used in this project for automatic type generation (to make it easier to use same types in the api and the ui). To generate the types from scratch or after making changes to the GraphQL schema:
+**`npm run generate:graphql-types`**
+
+Code generation details:
+- Entities are "defined" in **schema.graphql** files in api in  **api/graphql/modules**.
+- Respective types and type definitions are generated into the general **generated-types-and-defs** folder. The resolver skeletons are generated into a **resolvers** folder just next to each schema file. Note: Only the resolver skeletons are created and only when they do not exist yet. Existing resolvers are not overwritten when generating code. The generated files have the extension **.generated.ts**.
+- Schema defined in api is used to generate types also for the ui (**graphql-types.generated.ts**). 
+- Schema defined in api is also used when generating types for queries and mutations in the ui: Type files are generated next to the schema files in **ui/api-service/graphql**
+
+
+
+
+
+

@@ -1,0 +1,31 @@
+schema: ./app/api/graphql/modules/**/schema.graphql
+generates:
+  # First we create the types, type definitions and resolver skeletons for the api
+  # (existing resolvers are not overwritten)
+  app/api/graphql/modules/generated-types-and-defs:
+    preset: '@eddeee888/gcg-typescript-resolver-files'
+    watchPattern: '**/*.mappers.ts'
+
+  # Then GraphQL types defined in api are generated also to the ui side
+  app/ui/types/graphql-types.generated.ts:
+    plugins:
+      - typescript
+
+  # Finally types are generated for queries and mutations in the ui using the
+  # api schema and types generated from it
+  app/ui:
+    preset: near-operation-file
+    documents: app/ui/api-service/graphql/*.graphql
+    presetConfig:
+      extension: .generated.ts
+      baseTypesPath: types/graphql-types.generated.ts
+    plugins:
+      - typescript-operations
+    config:
+      useTypeImports: true # This forces all to be imported as Type to silence Biome
+      maybeValue: T | null
+      withHOC: false
+      withHooks: false
+      withComponent: false
+      scalars:
+        Timestamp: number
