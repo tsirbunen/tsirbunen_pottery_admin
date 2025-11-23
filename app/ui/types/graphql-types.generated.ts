@@ -14,7 +14,14 @@ export type Scalars = {
   Float: { input: number; output: number; }
 };
 
+export type Category = {
+  __typename?: 'Category';
+  code: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+};
+
 export type Query = {
   __typename?: 'Query';
+  categories: Array<Category>;
   ping?: Maybe<Scalars['String']['output']>;
 };

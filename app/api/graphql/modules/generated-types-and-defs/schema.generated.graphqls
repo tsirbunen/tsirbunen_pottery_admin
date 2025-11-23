@@ -1,3 +1,9 @@
+type Category {
+  code: String!
+  name: String!
+}
+
 type Query {
+  categories: [Category!]!
   ping: String
 }

@@ -1,0 +1,6 @@
+query CategoriesTest {
+  categories {
+    code
+    name
+  }
+}

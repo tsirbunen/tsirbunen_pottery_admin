@@ -69,10 +69,11 @@ Code generation details:
 - Entities are "defined" in **schema.graphql** files in api in  **api/graphql/modules**.
 - Respective types and type definitions are generated into the general **generated-types-and-defs** folder. The resolver skeletons are generated into a **resolvers** folder just next to each schema file. Note: Only the resolver skeletons are created and only when they do not exist yet. Existing resolvers are not overwritten when generating code. The generated files have the extension **.generated.ts**.
 - Schema defined in api is used to generate types also for the ui (**graphql-types.generated.ts**). 
-- Schema defined in api is also used when generating types for queries and mutations in the ui: Type files are generated next to the schema files in **ui/api-service/graphql**
+- Schema defined in api is also used when generating types for queries and mutations in the ui: Type files are generated next to the schema files in **ui/api-service/graphql**.
+- Schema defined in api is also used when generating types for api tests.
 
 
-
-
+### MISCELLANEOUS
+- Validation: For validating incoming data (at the api service) and user input (UI forms), and data queried from document database, JSON schemas together with the **[Ajv JSON Schema validator](https://ajv.js.org/)** were chosen.
 
 
