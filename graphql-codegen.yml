@@ -6,6 +6,27 @@ generates:
     preset: '@eddeee888/gcg-typescript-resolver-files'
     watchPattern: '**/*.mappers.ts'
 
+  # Then we generate types for test queries,
+  # Use near-operation-file for API test operations, generating files next to documents
+  app/api/__tests__:
+    preset: near-operation-file
+    documents: app/api/__tests__/*/schema.graphql
+    presetConfig:
+      extension: .generated.ts
+      baseTypesPath: ../graphql/modules/generated-types-and-defs/types.generated.ts
+    plugins:
+      - typescript-operations
+      - typescript-react-apollo
+    config:
+      useTypeImports: true # This forces all to be imported as Type to silence Biome
+      maybeValue: T | null
+      withHOC: false
+      withHooks: false
+      withComponent: false
+      # withResultType: false
+      scalars:
+        Timestamp: number
+
   # Then GraphQL types defined in api are generated also to the ui side
   app/ui/types/graphql-types.generated.ts:
     plugins:
@@ -21,11 +42,13 @@ generates:
       baseTypesPath: types/graphql-types.generated.ts
     plugins:
       - typescript-operations
+      - typescript-react-apollo
     config:
       useTypeImports: true # This forces all to be imported as Type to silence Biome
       maybeValue: T | null
       withHOC: false
       withHooks: false
       withComponent: false
+      # withResultType: false
       scalars:
         Timestamp: number

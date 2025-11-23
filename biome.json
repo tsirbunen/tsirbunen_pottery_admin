@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.0.6/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.2.0/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -14,7 +14,12 @@
       "!dist",
       "!build",
       "!.vscode/*",
-      "!~/Library/Application Support/Code/User/settings.json"
+      "!~/Library/Application Support/Code/User/settings.json",
+      "!vitest.setup.ts",
+      "!app/api/graphql/modules/generated-types-and-defs",
+      "!app/ui/api-service/graphql/**/*.generated.*",
+      "!app/ui/types/graphql-types.generated.ts",
+      "!app/api/**/__tests__/**/schema.generated.ts"
     ]
   },
   "formatter": {
