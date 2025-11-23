@@ -11,7 +11,7 @@ Currently this app is only available locally.
 
 #### TESTING
 
-##### UNIT TESTS
+#### UNIT TESTS
 
 **[Vitest](https://vitest.dev)** was selected for unit testing. All Vitest unit test files should have the identifier ".test." and be placed close to the code they are testing.
 
@@ -35,12 +35,18 @@ To run a single test file in VSC in debug mode (with breakpoints):
 
 ![Vitest debugging in VSC](assets/debug-vitest-vscode.png)
 
-##### E2E TESTS
+#### API TESTS
+
+Api testing is implemented with **[jest](https://jestjs.io/)**. All these test files should have the identifier ".api-spec." and be placed in __tests__ folder. Note that the api service must be running when running the tests! Then run the tests with
+**`npm run test:api`**
+
+
+#### E2E TESTS
 
 Playwright was selected for E2E testing.
 
 
-#### CODE STYLE AND LAYOUT FORMATTING
+### CODE STYLE AND LAYOUT FORMATTING
 
 Biome is used for style and code checking (automatic explicit fixes on save in VSCode). 
 
@@ -54,7 +60,7 @@ To enforce style in all files:
 **`biome format --write`**
 
 
-### Type generation from GraphQL schema
+### TYPE GENERATION
 
 **[Codegen code generation](https://the-guild.dev/graphql/codegen/docs/getting-started)** is used in this project for automatic type generation (to make it easier to use same types in the api and the ui). To generate the types from scratch or after making changes to the GraphQL schema:
 **`npm run generate:graphql-types`**
